@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#171008"/>
+  <!-- pot -->
+  <path d="M116 224h280v120c0 44-32 76-76 76H192c-44 0-76-32-76-76V224z" fill="#ff9d2e"/>
+  <rect x="96" y="204" width="320" height="36" rx="18" fill="#ffb95e"/>
+  <!-- handles -->
+  <rect x="64" y="236" width="48" height="24" rx="12" fill="#ffb95e"/>
+  <rect x="400" y="236" width="48" height="24" rx="12" fill="#ffb95e"/>
+  <!-- steam -->
+  <path d="M196 168c0-24 20-28 20-48" stroke="#f7efe4" stroke-width="18" stroke-linecap="round" fill="none" opacity=".85"/>
+  <path d="M256 160c0-28 22-32 22-56" stroke="#f7efe4" stroke-width="18" stroke-linecap="round" fill="none" opacity=".85"/>
+  <path d="M318 168c0-24 20-28 20-48" stroke="#f7efe4" stroke-width="18" stroke-linecap="round" fill="none" opacity=".85"/>
+  <!-- naira on pot -->
+  <text x="256" y="352" font-family="-apple-system, Arial, sans-serif" font-size="130" font-weight="800" fill="#241503" text-anchor="middle">₦</text>
+</svg>

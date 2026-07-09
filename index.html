@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#171008" />
+<meta name="description" content="MarketRuns — know wetin your pot go cost before you enter market. Nigerian food cost calculator, smart market list, and cook-vs-buka comparison. Free, offline, no signup." />
+<title>MarketRuns 🧺 Wetin your pot go cost?</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="basket">🧺</span>
+    <div>
+      <h1>MarketRuns</h1>
+      <p class="tagline">Know wetin your pot go cost</p>
+    </div>
+  </div>
+  <button id="listChip" class="list-chip" title="Go to your market list">🧺 ₦0</button>
+</header>
+
+<main id="main">
+
+  <!-- ============ TAB: COOK AM ============ -->
+  <section class="tab-panel active" id="panel-cook">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Wetin you wan cook?</h2>
+        <p class="muted small-note">Pick a pot. Every price is tap-to-edit — na your market, na your price.</p>
+      </div>
+      <div class="dish-grid" id="dishGrid"></div>
+    </div>
+
+    <div class="card" id="recipeCard">
+      <div class="recipe-head">
+        <div>
+          <h2 id="recipeName">Jollof Rice</h2>
+          <p class="muted small-note" id="recipeNote"></p>
+        </div>
+        <div class="stepper">
+          <button id="servMinus" aria-label="Fewer plates">−</button>
+          <div class="stepper-val"><strong id="servVal">6</strong><span>plates</span></div>
+          <button id="servPlus" aria-label="More plates">+</button>
+        </div>
+      </div>
+
+      <div class="ing-table" id="ingTable"></div>
+
+      <div class="total-row">
+        <div>
+          <div class="total-label">Total pot cost</div>
+          <div class="total-big" id="potTotal">₦0</div>
+        </div>
+        <div class="per-plate">
+          <div class="total-label">Per plate</div>
+          <div class="total-mid" id="platePrice">₦0</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="addAllBtn">🧺 Add everything to market list</button>
+      <p class="muted small">Quantities are for a normal home pot — adjust plates and prices to match your area. Whole items (fish, ponmo, sachets) round up because market no dey sell half ponmo.</p>
+    </div>
+
+  </section>
+
+  <!-- ============ TAB: MARKET LIST ============ -->
+  <section class="tab-panel" id="panel-list">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Your market list</h2>
+        <p class="muted small-note">Tick as you buy. We go do the maths while you price pepper.</p>
+      </div>
+
+      <div class="budget-row">
+        <label for="budgetInput">Budget (₦)</label>
+        <input id="budgetInput" type="number" inputmode="numeric" min="0" placeholder="20000" />
+      </div>
+
+      <div class="list-stats" id="listStats"></div>
+
+      <ul class="shop-list" id="shopList"></ul>
+
+      <div class="add-item-row">
+        <input id="newItemName" type="text" placeholder="Add item (e.g. maggi, nylon…)" />
+        <input id="newItemPrice" type="number" inputmode="numeric" min="0" placeholder="₦" />
+        <button id="addItemBtn">＋</button>
+      </div>
+
+      <div class="list-actions">
+        <button class="btn-ghost" id="clearBoughtBtn">Clear bought ✓</button>
+        <button class="btn-ghost danger" id="clearAllBtn">Clear all</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ TAB: COOK vs BUY ============ -->
+  <section class="tab-panel" id="panel-vs">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Cook am or buy am?</h2>
+        <p class="muted small-note">Your pot versus buka / food app, plate for plate.</p>
+      </div>
+
+      <label class="field-label" for="vsDish">The food</label>
+      <select id="vsDish" class="select"></select>
+
+      <div class="vs-inputs">
+        <div>
+          <label class="field-label" for="vsBuka">Buka / delivery price per plate (₦)</label>
+          <input id="vsBuka" type="number" inputmode="numeric" min="0" value="4000" />
+        </div>
+        <div>
+          <label class="field-label" for="vsPlates">Plates you chop per week</label>
+          <input id="vsPlates" type="number" inputmode="numeric" min="1" value="5" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card vs-result" id="vsResult"></div>
+
+    <div class="card">
+      <p class="muted small">Home cost uses your current market prices from the Cook tab. It no include gas, your time, or the person wey go wash pot — but e still dey talk true.</p>
+      <button class="btn-ghost danger" id="resetPricesBtn">Reset all prices to defaults</button>
+    </div>
+
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-tab="cook"><span>🍲</span>Cook Am</button>
+  <button class="tab" data-tab="list"><span>🧺</span>Market List</button>
+  <button class="tab" data-tab="vs"><span>⚖️</span>Cook vs Buy</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

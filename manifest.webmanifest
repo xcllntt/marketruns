@@ -1,0 +1,13 @@
+{
+  "name": "MarketRuns — Wetin your pot go cost?",
+  "short_name": "MarketRuns",
+  "description": "Nigerian food cost calculator, smart market list, and cook-vs-buka comparison. Free, offline, no signup.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171008",
+  "theme_color": "#171008",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
